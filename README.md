@@ -24,9 +24,9 @@ CreatorBid is a responsive creator-first NFT marketplace concept inspired by the
 2. Open the project directory.
 3. Install dependencies with `npm install`.
 4. Start the dev server with `npm run dev`.
-5. Open the local URL printed by Vite.
+5. In a second terminal, run `npm run dev:server` to start the Express API on `http://localhost:5000`.\n6. Open the local URL printed by Vite.
 
-## Production build
+## Backend API\n\nThe Express server exposes:\n\n- `GET /api/health` — API health check.\n- `GET /api/drops` — sample marketplace drops.\n\nStart it with `npm start` (or `npm run dev:server` during development). The API currently uses in-memory demo data; authentication, persistence, wallet integration and on-chain transactions are not implemented.\n\n## Production build
 
 Run `npm run build` to generate the production bundle in `dist/`. Use `npm run preview` to preview that build locally.
 
@@ -47,7 +47,7 @@ Run `npm run build` to generate the production bundle in `dist/`. Use `npm run p
 
 ## Important implementation note
 
-This repository currently contains a frontend prototype. ETH values and auction timers are illustrative sample content. Bids, likes and follows are held in React state only and reset when the page reloads. No wallet is requested, no funds are transferred, and no blockchain transaction is submitted.
+This repository currently contains a frontend prototype and a starter Express API. ETH values and auction timers are illustrative sample content. Bids, likes and follows are held in React state only and reset when the page reloads. No wallet is requested, no funds are transferred, and no blockchain transaction is submitted.
 
 To evolve this into a production Web3 marketplace, add a wallet provider, network configuration, audited marketplace contracts, a backend/indexer, persistent user profiles, real NFT metadata, and server-authoritative auction validation. Keep private keys and signing secrets out of the frontend and source control.
 
